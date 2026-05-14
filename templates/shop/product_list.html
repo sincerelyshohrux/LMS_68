@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ category.name }} Products{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+    <h2>{{ category.name }} Products</h2>
+    <a class="btn" href="{% url 'shop:category_list' %}">← Categories</a>
+</div>
+
+{% if products %}
+    <div class="grid">
+        {% for product in products %}
+            <div class="card">
+                <div class="card-title">{{ product.name }}</div>
+                <div class="price">{{ product.price }} so‘m</div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty">
+        No products found in this category
+    </div>
+{% endif %}
+{% endblock %}
